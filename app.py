@@ -1,5 +1,8 @@
 import streamlit as st
 
+# =======================
+# KONFIGURASI HALAMAN
+# =======================
 st.set_page_config(
     page_title="Explorasi PT Ceria Nugraha Indotama",
     page_icon="⛏️",
@@ -7,88 +10,93 @@ st.set_page_config(
 )
 
 # =======================
-# JUDUL APLIKASI
+# JUDUL
 # =======================
 st.title("⛏️ Explorasi PT Ceria Nugraha Indotama")
 st.markdown("---")
 
-ADMIN_PASSWORD = "admin123"
-
 # =======================
-# FUNGSI CEK PASSWORD
-# =======================
-def check_password():
-    password = st.text_input("Masukkan Password Admin", type="password")
-    if password == ADMIN_PASSWORD:
-        return True
-    elif password != "":
-        st.error("❌ Password salah!")
-    return False
-
-
-# =======================
-# TOMBOL: FORM UTAMA
+# FORM BUTTONS
 # =======================
 
-st.markdown("### 📋 Form Pengisian Data")
+st.subheader("📋 Form Pengisian Data")
 
 col1, col2 = st.columns(2)
 
 with col1:
-    if st.button("📝 Form Daily Report Geologist"):
-        st.markdown(
-            "[Buka Form](https://docs.google.com/forms/d/e/1FAIpQLSeG8-sWrsJXtBrE7td55fk1dWiuzHYuAL1vPK4XXB8wAnOweA/viewform)",
-            unsafe_allow_html=True
-        )
+    st.link_button(
+        "📝 Form Daily Report Geologist",
+        "https://docs.google.com/forms/d/e/1FAIpQLSeG8-sWrsJXtBrE7td55fk1dWiuzHYuAL1vPK4XXB8wAnOweA/viewform",
+        use_container_width=True
+    )
 
 with col2:
-    if st.button("🧍 Form ABSENSI"):
-        st.markdown(
-            "[Buka Form](https://docs.google.com/forms/d/1gJ-MmhTCTEDB2y0kYthGTmyIQfQHa6HEj-s3O2DqeBI/preview)",
-            unsafe_allow_html=True
-        )
-
-st.markdown("")
+    st.link_button(
+        "🧍 Form ABSENSI",
+        "https://docs.google.com/forms/d/1gJ-MmhTCTEDB2y0kYthGTmyIQfQHa6HEj-s3O2DqeBI/preview",
+        use_container_width=True
+    )
 
 col3, col4 = st.columns(2)
 
 with col3:
-    if st.button("🛠️ Form P2H RIG"):
-        st.markdown(
-            "[Buka Form](https://form-p2h-cni-exploration.streamlit.app/)",
-            unsafe_allow_html=True
-        )
+    st.link_button(
+        "🛠️ Form P2H RIG",
+        "https://form-p2h-cni-exploration.streamlit.app/",
+        use_container_width=True
+    )
 
 with col4:
     st.empty()
 
-
 # =======================
-# DATABASE + FOLDER (PROTECTED)
+# ADMIN LOGIN
 # =======================
 
 st.markdown("---")
-st.markdown("### 🔒 Akses Khusus Admin")
+st.subheader("🔒 Akses Khusus Admin")
+
+ADMIN_PASSWORD = "admin123"
+
+if "is_admin" not in st.session_state:
+    st.session_state.is_admin = False
+
+password = st.text_input("Masukkan Password Admin", type="password", key="admin_pass")
+
+if password == ADMIN_PASSWORD:
+    st.session_state.is_admin = True
+elif password != "":
+    st.error("❌ Password salah!")
+
+# =======================
+# ADMIN BUTTONS
+# =======================
 
 col5, col6 = st.columns(2)
 
 with col5:
-    st.markdown("📊 **Database Daily Report Geologist**")
-    if check_password():
-        if st.button("📊 Buka Database"):
-            st.markdown(
-                "[Buka Spreadsheet](https://docs.google.com/spreadsheets/d/1Zs8OcxKeTTDMVHkyAQj73Dt74d-C6ILg1EVB5ye_OrU/edit?gid=511236756#gid=511236756)",
-                unsafe_allow_html=True
-            )
+    if st.session_state.is_admin:
+        st.link_button(
+            "📊 Database Daily Report Geologist",
+            "https://docs.google.com/spreadsheets/d/1Zs8OcxKeTTDMVHkyAQj73Dt74d-C6ILg1EVB5ye_OrU/edit?gid=511236756#gid=511236756",
+            use_container_width=True
+        )
+    else:
+        st.button("📊 Database Daily Report Geologist (Admin Only)", disabled=True)
 
 with col6:
-    st.markdown("📁 **Folder File Upload**")
-    if check_password():
-        if st.button("📁 Buka Folder"):
-            st.markdown(
-                "[Buka Google Drive](https://drive.google.com/drive/folders/1qIlh7Is6mGzOMAjRyoBvPmpSNox1ZqzQvrhWvHHPkx14-bp9LFSQ6oxkeWktBSUOaBwKz7du)",
-                unsafe_allow_html=True
-            )
+    if st.session_state.is_admin:
+        st.link_button(
+            "📁 Folder File Upload",
+            "https://drive.google.com/drive/folders/1qIlh7Is6mGzOMAjRyoBvPmpSNox1ZqzQvrhWvHHPkx14-bp9LFSQ6oxkeWktBSUOaBwKz7du",
+            use_container_width=True
+        )
+    else:
+        st.button("📁 Folder File Upload (Admin Only)", disabled=True)
+
+# =======================
+# FOOTER
+# =======================
 
 st.markdown("---")
 st.caption("© 2025 - Explorasi PT Ceria Nugraha Indotama")
