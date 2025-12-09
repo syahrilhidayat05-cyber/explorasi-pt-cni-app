@@ -1,23 +1,23 @@
 import streamlit as st
 
-# =======================
+# =====================================
 # KONFIGURASI HALAMAN
-# =======================
+# =====================================
 st.set_page_config(
     page_title="Explorasi PT Ceria Nugraha Indotama",
     page_icon="⛏️",
     layout="centered"
 )
 
-# =======================
-# JUDUL
-# =======================
+# =====================================
+# JUDUL APLIKASI
+# =====================================
 st.title("⛏️ Explorasi PT Ceria Nugraha Indotama")
 st.markdown("---")
 
-# =======================
+# =====================================
 # FORM BUTTONS
-# =======================
+# =====================================
 
 st.subheader("📋 Form Pengisian Data")
 
@@ -49,54 +49,58 @@ with col3:
 with col4:
     st.empty()
 
-# =======================
-# ADMIN LOGIN
-# =======================
+# =====================================
+# ADMIN ACCESS (TIDAK PERSIST)
+# =====================================
 
 st.markdown("---")
 st.subheader("🔒 Akses Khusus Admin")
 
 ADMIN_PASSWORD = "admin123"
 
-if "is_admin" not in st.session_state:
-    st.session_state.is_admin = False
+password = st.text_input("Masukkan Password Admin", type="password")
 
-password = st.text_input("Masukkan Password Admin", type="password", key="admin_pass")
+is_admin = password == ADMIN_PASSWORD
 
-if password == ADMIN_PASSWORD:
-    st.session_state.is_admin = True
-elif password != "":
+if password != "" and not is_admin:
     st.error("❌ Password salah!")
 
-# =======================
+# =====================================
 # ADMIN BUTTONS
-# =======================
+# =====================================
 
 col5, col6 = st.columns(2)
 
 with col5:
-    if st.session_state.is_admin:
+    if is_admin:
         st.link_button(
             "📊 Database Daily Report Geologist",
             "https://docs.google.com/spreadsheets/d/1Zs8OcxKeTTDMVHkyAQj73Dt74d-C6ILg1EVB5ye_OrU/edit?gid=511236756#gid=511236756",
             use_container_width=True
         )
     else:
-        st.button("📊 Database Daily Report Geologist (Admin Only)", disabled=True)
+        st.button(
+            "📊 Database Daily Report Geologist (Admin Only)",
+            disabled=True,
+            use_container_width=True
+        )
 
 with col6:
-    if st.session_state.is_admin:
+    if is_admin:
         st.link_button(
             "📁 Folder File Upload",
             "https://drive.google.com/drive/folders/1qIlh7Is6mGzOMAjRyoBvPmpSNox1ZqzQvrhWvHHPkx14-bp9LFSQ6oxkeWktBSUOaBwKz7du",
             use_container_width=True
         )
     else:
-        st.button("📁 Folder File Upload (Admin Only)", disabled=True)
+        st.button(
+            "📁 Folder File Upload (Admin Only)",
+            disabled=True,
+            use_container_width=True
+        )
 
-# =======================
+# =====================================
 # FOOTER
-# =======================
-
+# =====================================
 st.markdown("---")
 st.caption("© 2025 - Explorasi PT Ceria Nugraha Indotama")
